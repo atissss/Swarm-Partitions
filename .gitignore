@@ -1,4 +1,5 @@
 # Virtual environment
+.venv/
 .venv312/
 
 # Python cache
@@ -21,6 +22,13 @@ outputs/
 *.pt
 *.pth
 *.onnx
+Vision/RoadVehiclesYOLODatasetPro/test
+Vision/RoadVehiclesYOLODatasetPro/val
+Vision/RoadVehiclesYOLODatasetPro/train
+Vision/RoadVehiclesYOLODatasetPro/runs
+Vision/kaggleRuns/
+Vision/testruns/
+*.pt
 
 # IDE folders
 .vscode/

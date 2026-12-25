@@ -17,6 +17,11 @@ build/
 # Outputs and local data
 data/output/*.json
 data/input/*.kml
+runs/
+outputs/
+*.pt
+*.pth
+*.onnx
 Vision/RoadVehiclesYOLODatasetPro/test
 Vision/RoadVehiclesYOLODatasetPro/val
 Vision/RoadVehiclesYOLODatasetPro/train

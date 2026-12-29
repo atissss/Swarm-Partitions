@@ -19,6 +19,8 @@ from mission_partitioner.dynamic_mode import run_interactive_loop
 from mission_partitioner.exporter import export_json
 from mission_partitioner.kml_loader import load_kml
 from mission_partitioner.partitioner import build_partitions
+from mission_partitioner.simulation import run_simulation
+from mission_partitioner.survivors import SurvivorRegistry
 from mission_partitioner.visualiser import make_figure
 
 
@@ -52,6 +54,10 @@ def parse_args() -> argparse.Namespace:
         dest="min_width",
         help="Minimum partition fragment width in metres before it is discarded (default: 10).",
     )
+    parser.add_argument("--simulate", action="store_true",
+                        help="Run the survivor search simulation after partitioning.")
+    parser.add_argument("--survivors", type=int, default=10,
+                        help="Number of simulated survivors (default: 10).")
     return parser.parse_args()
 
 
@@ -115,6 +121,16 @@ def main() -> None:
         random_seed=args.seed,
         output_path=args.output,
     )
+
+    # 5. Optional survivor search simulation
+    if args.simulate:
+        registry = SurvivorRegistry(to_meters, "data/output/survivors.json")
+        run_simulation(
+            partitions=partitions, predetermined_nogo=predetermined_nogo,
+            dynamic_nogo=dynamic_nogo, registry=registry,
+            to_meters=to_meters, to_latlon=to_latlon, home_point=home_point,
+            n_survivors=args.survivors, seed=args.seed,
+        )
 
 
 if __name__ == "__main__":
